@@ -1,7 +1,7 @@
 // app.js
 // Данные кейсов и предметов (используются публичные изображения CS2)
 
-const API_BASE = 'https://ghproxy.monkeyray.net/https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/ru';
+const API_BASE = 'https://ghproxy.monkeyray.net/https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en';
 
 // Кейсы, которые мы показываем (можно расширить)
 const CASE_IDS = [
