@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS2 Кейсы — Открывай и пробуй удачу</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+        }
+
+        body {
+            background: #0b0e14;
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .header {
+            width: 100%;
+            max-width: 1200px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 10px 0;
+            border-bottom: 1px solid #2a2f3a;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f0b90b, #f8d12f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 1px;
+        }
+
+        .balance {
+            background: #1a1f28;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            border: 1px solid #2e3540;
+        }
+
+        .balance span {
+            color: #f0b90b;
+            font-size: 18px;
+        }
+
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+            margin-bottom: 40px;
+        }
+
+        .case-card {
+            background: #151a22;
+            border-radius: 16px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid #252b36;
+        }
+
+        .case-card:hover {
+            transform: translateY(-5px);
+            border-color: #f0b90b;
+            box-shadow: 0 10px 30px rgba(240, 185, 11, 0.15);
+        }
+
+        .case-card img {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.5));
+        }
+
+        .case-card h3 {
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .case-price {
+            font-size: 14px;
+            color: #f0b90b;
+            font-weight: 700;
+            background: #1e2530;
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        .roulette-container {
+            width: 100%;
+            max-width: 900px;
+            background: #10141c;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid #2a2f3a;
+        }
+
+        .roulette-container.active {
+            display: flex;
+        }
+
+        .roulette-wrapper {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            margin: 20px 0;
+            border-radius: 12px;
+            background: #0a0d12;
+            padding: 10px 0;
+        }
+
+        .roulette-track {
+            display: flex;
+            gap: 10px;
+            transition: transform 0.1s linear;
+            will-change: transform;
+        }
+
+        .roulette-item {
+            flex-shrink: 0;
+            width: 140px;
+            background: #1a1f28;
+            border-radius: 12px;
+            padding: 15px 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-bottom: 4px solid transparent;
+        }
+
+        .roulette-item img {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+            margin-bottom: 8px;
+        }
+
+        .roulette-item .name {
+            font-size: 11px;
+            text-align: center;
+            color: #b0b8c5;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 100%;
+        }
+
+        .rarity-milspec { border-bottom-color: #4b69ff; }
+        .rarity-restricted { border-bottom-color: #8847ff; }
+        .rarity-classified { border-bottom-color: #d32ce6; }
+        .rarity-covert { border-bottom-color: #eb4b4b; }
+        .rarity-rare { border-bottom-color: #ffd700; }
+
+        .result-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .result-modal.active {
+            display: flex;
+        }
+
+        .result-card {
+            background: #151a22;
+            padding: 40px;
+            border-radius: 24px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            border: 2px solid #f0b90b;
+            animation: popIn 0.3s ease;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .result-card img {
+            width: 180px;
+            height: 180px;
+            object-fit: contain;
+            margin-bottom: 20px;
+        }
+
+        .result-card h2 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+
+        .result-card .rarity-label {
+            font-size: 14px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .btn {
+            background: #f0b90b;
+            color: #0b0e14;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background: #f8d12f;
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: #2a2f3a;
+            color: #e0e0e0;
+        }
+
+        .btn-secondary:hover {
+            background: #3a4050;
+        }
+
+        .back-btn {
+            margin-bottom: 20px;
+            align-self: flex-start;
+        }
+
+        .loading {
+            color: #f0b90b;
+            font-size: 18px;
+            padding: 40px;
+        }
+
+        .footer {
+            margin-top: auto;
+            padding: 20px;
+            color: #5a6270;
+            font-size: 12px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">CS2 CASES</div>
+        <div class="balance">Баланс: <span id="balanceAmount">1000</span> ₽</div>
+    </div>
+
+    <div id="casesView" class="cases-grid">
+        <div class="loading">Загрузка кейсов...</div>
+    </div>
+
+    <div id="rouletteView" class="roulette-container">
+        <button class="btn btn-secondary back-btn" id="backToCases">← Назад к кейсам</button>
+        <h2 id="currentCaseName" style="margin-bottom: 10px;"></h2>
+        <div class="roulette-wrapper">
+            <div class="roulette-track" id="rouletteTrack"></div>
+        </div>
+        <button class="btn" id="openCaseBtn" style="margin-top: 20px;">Открыть кейс</button>
+    </div>
+
+    <div class="result-modal" id="resultModal">
+        <div class="result-card">
+            <img id="resultImage" src="" alt="Выпавший предмет">
+            <h2 id="resultName"></h2>
+            <div class="rarity-label" id="resultRarity"></div>
+            <button class="btn" id="closeResultBtn">Забрать</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        Демо-версия. Все предметы и валюта виртуальные. Не является азартной игрой.
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
